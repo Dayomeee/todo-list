@@ -7,4 +7,4 @@ class Task:
     done: bool = False
 
     def __str__(self) -> str:
-        return f"Здача: {self.title} | {self.done}"
+        return f"Задача: {self.title} | {self.done}"
