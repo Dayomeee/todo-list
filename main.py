@@ -3,21 +3,21 @@ from storage import save_list, load_list
 
 
 class TaskList:
-    def __init__(self):
+    def __init__(self) -> None:
         self.todo_list = load_list()
 
-    def add(self, title):
+    def add(self, title: str) -> None:
         self.todo_list[title] = Task(title)
         save_list(self.todo_list)
 
-    def complete(self, title):
+    def complete(self, title: str) -> bool:
         if title in self.todo_list:
-            self.tasks[title].done = True
-            save_list(self.tasks)
+            self.todo_list[title].done = True
+            save_list(self.todo_list)
             return True
         return False
 
-    def delete(self, title):
+    def delete(self, title: str) -> bool:
         try:
             del self.todo_list[title]
             save_list(self.todo_list)
@@ -25,7 +25,7 @@ class TaskList:
         except KeyError:
             return False
 
-    def list_all(self):
+    def list_all(self) -> None:
         for line in self.todo_list.values():
             print(line)
 

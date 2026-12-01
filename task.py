@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Task:
-    tittle: str
+    title: str
     done: bool = False
 
-    def __str__(self):
-        return f"Здача: {self.tittle} | {self.done}"
+    def __str__(self) -> str:
+        return f"Здача: {self.title} | {self.done}"
